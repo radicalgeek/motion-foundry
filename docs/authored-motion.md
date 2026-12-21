@@ -89,3 +89,13 @@ array of `[x, y]` pairs relative to the shape bounds, and `data.strokeWidth`.
 A `value` keyframe track from 0 to 1 draws the line. Polygon shape layers use
 `data.geometry: "polygon"` with the same point format and support filled or
 outlined geometry. All shapes use semantic brand colours and support groups.
+
+## Curved travel and expressive settling
+
+`cubicMotion(points, start, end, steps?)` samples four Bézier control points
+into standard x/y keyframes. Points are offsets in frame fractions, so the
+result can be saved in an ordinary project with no runtime dependency on the
+helper. `springTrack(start, end, from, to, steps?)` generates a deterministic
+damped overshoot ending exactly at the target. Apply it to scale, position or
+rotation where the resulting values meet the channel validation rules. Review
+movement at playback speed and use restraint when the material calls for it.

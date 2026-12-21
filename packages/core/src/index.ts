@@ -7,3 +7,4 @@ export {sceneFrameRange} from './animation.js';
 export * from './export.js';
 export * from './project.js';
 export * from './migrate.js';
+export * from './choreography.js';
