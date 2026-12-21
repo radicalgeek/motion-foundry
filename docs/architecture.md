@@ -40,7 +40,7 @@ The runtime branches on composition geometry. Portrait layouts use vertical proc
 
 ## Long-form media
 
-Projects include narration, music, video, presenter, demo and caption tracks. Audio assets are mixed and muxed during FFmpeg export; scene and global caption cues render from the same frame time and can be exported as sidecars. Presenter, image and video layers share the generic timed layer contract.
+Projects include narration, music, sound effects (`sfx`), video, presenter, demo and caption tracks. Sound-effect tracks use project-clock start, duration and volume just like other audio tracks. Audio assets are mixed and muxed during FFmpeg export; scene and global caption cues render from the same frame time and can be exported as sidecars. Presenter, image and video layers share the generic timed layer contract.
 
 Visual tracks expose a `composite` contract:
 

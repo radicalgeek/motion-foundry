@@ -62,7 +62,7 @@ export interface VideoComposite {
   trimStart?: number;
   includeAudio?: boolean;
 }
-export interface MediaTrack { id: string; type: 'narration' | 'music' | 'video' | 'captions' | 'presenter' | 'demo'; asset?: string; provenance?: MediaProvenance; start: number; duration?: number; volume?: number; ducking?: number; composite?: VideoComposite; cues?: CaptionCue[] }
+export interface MediaTrack { id: string; type: 'narration' | 'music' | 'sfx' | 'video' | 'captions' | 'presenter' | 'demo'; asset?: string; provenance?: MediaProvenance; start: number; duration?: number; volume?: number; ducking?: number; composite?: VideoComposite; cues?: CaptionCue[] }
 export interface ProjectMetadata { product?: string; author?: string; createdAt: string; updatedAt: string; tags?: string[]; language?: string }
 export interface MotionProject { schemaVersion: '2.0'; id: string; version: number; title: string; description?: string; brand: {id: BrandId; version: string}; preset: RatioId | string; fps: number; duration: number; scenes: Scene[]; tracks?: MediaTrack[]; metadata: ProjectMetadata; qa?: {captionsRequired?: boolean; safeArea?: number; loudnessTarget?: number; generatedMediaProvenanceRequired?: boolean}; render?: {codec?: 'h264' | 'vp9'; quality?: number; background?: string; graphics?: boolean; chrome?: boolean}; markers?: Array<{time: number; label: string}> }
 export interface Diagnostic { code: string; severity: 'error' | 'warning' | 'info'; path: string; message: string; suggestion?: string }

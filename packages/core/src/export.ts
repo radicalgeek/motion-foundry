@@ -10,7 +10,7 @@ import {getBrand,getPreset} from './catalogue.js';
 import {hashObject} from './project.js';
 import type {FrameRange, MediaTrack, MotionProject, RenderManifest, VideoComposite} from './types.js';
 
-export const RENDER_ENGINE_VERSION = '1.3.3';
+export const RENDER_ENGINE_VERSION = '1.3.4';
 export type Progress=(progress:number,stage:string)=>void;
 const run=(cmd:string,args:string[])=>new Promise<void>((resolve,reject)=>{const cp=spawn(cmd,args,{stdio:['ignore','ignore','pipe']});let err='';cp.stderr.on('data',d=>err+=d);cp.on('error',reject);cp.on('close',code=>code===0?resolve():reject(new Error(`${cmd} exited ${code}: ${err.slice(-1200)}`)))});
 const exists=async(p:string)=>{try{await access(p);return true}catch{return false}};
@@ -151,7 +151,7 @@ export async function renderVideo(project: MotionProject, output: string, opts: 
 
     const available = [] as Array<{asset: string; volume: number; start: number; duration: number; trimStart: number}>;
     for (const track of project.tracks || []) {
-      const hasAudio = track.type === 'narration' || track.type === 'music' || (visualTypes.has(track.type) && track.composite?.includeAudio);
+      const hasAudio = track.type === 'narration' || track.type === 'music' || track.type === 'sfx' || (visualTypes.has(track.type) && track.composite?.includeAudio);
       if (!hasAudio || !track.asset) continue;
       const asset = path.resolve(baseDir, track.asset);
       if (await exists(asset)) available.push({asset, volume: track.volume ?? 1, start: track.start, duration: track.duration || project.duration - track.start, trimStart: track.composite?.trimStart || 0});
