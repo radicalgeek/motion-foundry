@@ -7,8 +7,26 @@ program.command('create').argument('<title>').requiredOption('--brand <id>').opt
 program.command('get').argument('<project>').action(async id=>out(await call(`/projects/${id}`)));program.command('validate').argument('<project-or-file>').action(async v=>{try{out(await call(`/projects/${v}/inspect`))}catch{out(await call('/validate','POST',JSON.parse(await readFile(v,'utf8'))))}});program.command('inspect').argument('<project>').action(async id=>out(await call(`/projects/${id}/inspect`)));
 program.command('still').argument('<project>').option('--time <seconds>','Frame time','0').option('--preset <id>').option('--safe').action(async(id,o)=>out(await call(`/projects/${id}/still`,'POST',{time:Number(o.time),preset:o.preset,safe:o.safe})));
 program.command('contact-sheet').argument('<project>').option('--preset <id>').option('--frames <count>','Sample count','12').action(async(id,o)=>out(await call(`/projects/${id}/contact-sheet`,'POST',{preset:o.preset,frames:Number(o.frames)})));
-program.command('render').argument('<project>').option('--preset <id>').option('--key <idempotencyKey>').option('--wait').action(async(id,o)=>{let j=await call(`/projects/${id}/render`,'POST',{preset:o.preset,idempotencyKey:o.key});if(!o.wait)return out(j);while(['queued','running'].includes(j.status)){process.stderr.write(`\r${j.stage} ${Math.round(j.progress*100)}%`);await new Promise(r=>setTimeout(r,1500));j=await call(`/renders/${j.id}`)}process.stderr.write('\n');out(j)});
-program.command('render-scene').argument('<project>').requiredOption('--scene <id>').option('--preset <id>').option('--key <idempotencyKey>').action(async(id,o)=>out(await call(`/projects/${id}/render-scene`,'POST',{sceneId:o.scene,preset:o.preset,idempotencyKey:o.key})));
+async function reportRender(job: {id: string; status: string; stage: string; progress: number}, wait: boolean) {
+  if (wait) {
+    while (['queued', 'running'].includes(job.status)) {
+      process.stderr.write(`\r${job.stage} ${Math.round(job.progress * 100)}%`);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      job = await call(`/renders/${job.id}`);
+    }
+    process.stderr.write('\n');
+    if (job.status !== 'complete') process.exitCode = 1;
+  }
+  out(job);
+}
+program.command('render').argument('<project>').option('--preset <id>').option('--key <idempotencyKey>').option('--wait')
+  .action(async (id, o) => reportRender(await call(`/projects/${id}/render`, 'POST', {preset: o.preset, idempotencyKey: o.key}), o.wait));
+program.command('render-scene').argument('<project>').requiredOption('--scene <id>').option('--preset <id>').option('--key <idempotencyKey>')
+  .option('--poster-frame <frame>', 'Poster frame on the project timeline (defaults to the last scene frame)', Number)
+  .option('--wait').description('Export one scene with a PNG poster')
+  .action(async (id, o) => reportRender(await call(`/projects/${id}/render-scene`, 'POST', {
+    sceneId: o.scene, preset: o.preset, idempotencyKey: o.key, posterFrame: o.posterFrame,
+  }), o.wait));
 program.command('variants').argument('<project>').requiredOption('--brands <ids>').requiredOption('--presets <ids>').action(async(id,o)=>out(await call(`/projects/${id}/variants`,'POST',{brands:o.brands.split(','),presets:o.presets.split(',')})));
 program.command('migrate').argument('<legacy-json>').description('Import social renderer v1 JSON').action(async file=>out(await call('/migrate/social-v1','POST',JSON.parse(await readFile(file,'utf8')))));
 const brand=program.command('brand');brand.command('init').argument('<slug>').option('--name <name>').option('--base <brand>','Pack to derive from','neutral').action(async(id,o)=>out(await call('/brands/init','POST',{id,name:o.name||id,base:o.base})));

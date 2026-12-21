@@ -1,0 +1,401 @@
+{
+  "schemaVersion": "2.0",
+  "id": "evidence-gate-motion",
+  "version": 1,
+  "title": "Evidence before release",
+  "brand": {
+    "id": "neutral",
+    "version": "1.0.0"
+  },
+  "preset": "course-hd",
+  "fps": 30,
+  "duration": 8,
+  "render": {
+    "chrome": false
+  },
+  "metadata": {
+    "createdAt": "2026-11-14T00:00:00Z",
+    "updatedAt": "2026-11-14T00:00:00Z",
+    "language": "en-GB"
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "type": "foundation",
+      "template": "foundation.title",
+      "duration": 2,
+      "templateGraphics": false,
+      "content": {
+        "title": "Evidence before release"
+      },
+      "layers": [
+        {
+          "id": "opening-title",
+          "type": "text",
+          "content": "Evidence before release",
+          "x": 0.075,
+          "y": 0.464,
+          "data": {
+            "fontSize": 102,
+            "fontWeight": 700
+          },
+          "color": "text"
+        },
+        {
+          "id": "opening-body",
+          "type": "text",
+          "content": "Build, test and review the same change.",
+          "x": 0.079,
+          "y": 0.549,
+          "data": {
+            "fontSize": 42,
+            "fontWeight": 400
+          },
+          "color": "muted",
+          "animation": {
+            "opacity": [
+              { "at": 0.22, "value": 0, "easing": "ease-out" },
+              { "at": 0.61, "value": 1 }
+            ],
+            "y": [
+              { "at": 0.22, "value": 0.022, "easing": "ease-out" },
+              { "at": 0.61, "value": 0 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence-gate",
+      "type": "teaching",
+      "template": "foundation.title",
+      "duration": 6,
+      "templateGraphics": false,
+      "content": {
+        "title": "Evidence gate"
+      },
+      "layers": [
+        {
+          "id": "title",
+          "type": "text",
+          "content": "Evidence before release",
+          "x": 0.075,
+          "y": 0.188,
+          "data": {
+            "fontSize": 102,
+            "fontWeight": 700
+          },
+          "color": "text"
+        },
+        {
+          "id": "subtitle",
+          "type": "text",
+          "content": "A change moves when all three checks pass.",
+          "x": 0.079,
+          "y": 0.264,
+          "data": {
+            "fontSize": 38,
+            "fontWeight": 400
+          },
+          "color": "muted"
+        },
+        {
+          "id": "rail",
+          "type": "shape",
+          "x": 0.08,
+          "y": 0.594,
+          "width": 0.84,
+          "height": 0.009,
+          "color": "line"
+        },
+        {
+          "id": "evidence",
+          "type": "group",
+          "x": 0.1,
+          "y": 0.555,
+          "animation": {
+            "x": [
+              { "at": 0, "value": 0, "easing": "hold" },
+              { "at": 3.25, "value": 0, "easing": "ease-in" },
+              { "at": 4.1, "value": 0.112, "easing": "ease-out" },
+              { "at": 4.48, "value": 0.1 }
+            ]
+          }
+        },
+        {
+          "id": "build",
+          "type": "group",
+          "parentId": "evidence",
+          "x": 0.16599999999999998,
+          "y": 0.53,
+          "animation": {
+            "y": [
+              { "at": 0.28, "value": -0.11, "easing": "ease-in" },
+              { "at": 0.81, "value": 0.014, "easing": "ease-out" },
+              { "at": 1.06, "value": 0 }
+            ],
+            "rotation": [
+              { "at": 0.28, "value": -6, "easing": "ease-in-out" },
+              { "at": 0.8400000000000001, "value": 2, "easing": "ease-out" },
+              { "at": 1.06, "value": 0 }
+            ],
+            "opacity": [
+              { "at": 0.28, "value": 0, "easing": "ease-out" },
+              { "at": 0.45000000000000007, "value": 1 }
+            ]
+          }
+        },
+        {
+          "id": "build-tile",
+          "type": "shape",
+          "x": 0.091,
+          "y": 0.447,
+          "width": 0.143,
+          "height": 0.13,
+          "color": "accent",
+          "parentId": "build"
+        },
+        {
+          "id": "build-label",
+          "type": "text",
+          "content": "Build",
+          "x": 0.11499999999999999,
+          "y": 0.526,
+          "data": {
+            "fontSize": 45,
+            "fontWeight": 650
+          },
+          "color": "surface",
+          "parentId": "build"
+        },
+        {
+          "id": "tests",
+          "type": "group",
+          "parentId": "evidence",
+          "x": 0.329,
+          "y": 0.53,
+          "animation": {
+            "y": [
+              { "at": 0.92, "value": -0.11, "easing": "ease-in" },
+              { "at": 1.4500000000000002, "value": 0.014, "easing": "ease-out" },
+              { "at": 1.7000000000000002, "value": 0 }
+            ],
+            "rotation": [
+              { "at": 0.92, "value": -3, "easing": "ease-in-out" },
+              { "at": 1.48, "value": 2, "easing": "ease-out" },
+              { "at": 1.7000000000000002, "value": 0 }
+            ],
+            "opacity": [
+              { "at": 0.92, "value": 0, "easing": "ease-out" },
+              { "at": 1.09, "value": 1 }
+            ]
+          }
+        },
+        {
+          "id": "tests-tile",
+          "type": "shape",
+          "x": 0.254,
+          "y": 0.447,
+          "width": 0.143,
+          "height": 0.13,
+          "color": "accent",
+          "parentId": "tests"
+        },
+        {
+          "id": "tests-label",
+          "type": "text",
+          "content": "Tests",
+          "x": 0.278,
+          "y": 0.526,
+          "data": {
+            "fontSize": 45,
+            "fontWeight": 650
+          },
+          "color": "surface",
+          "parentId": "tests"
+        },
+        {
+          "id": "review",
+          "type": "group",
+          "parentId": "evidence",
+          "x": 0.49200000000000005,
+          "y": 0.53,
+          "animation": {
+            "y": [
+              { "at": 1.56, "value": -0.11, "easing": "ease-in" },
+              { "at": 2.09, "value": 0.014, "easing": "ease-out" },
+              { "at": 2.34, "value": 0 }
+            ],
+            "rotation": [
+              { "at": 1.56, "value": 0, "easing": "ease-in-out" },
+              { "at": 2.12, "value": 2, "easing": "ease-out" },
+              { "at": 2.34, "value": 0 }
+            ],
+            "opacity": [
+              { "at": 1.56, "value": 0, "easing": "ease-out" },
+              { "at": 1.73, "value": 1 }
+            ]
+          }
+        },
+        {
+          "id": "review-tile",
+          "type": "shape",
+          "x": 0.41700000000000004,
+          "y": 0.447,
+          "width": 0.143,
+          "height": 0.13,
+          "color": "accent",
+          "parentId": "review"
+        },
+        {
+          "id": "review-label",
+          "type": "text",
+          "content": "Review",
+          "x": 0.44100000000000006,
+          "y": 0.526,
+          "data": {
+            "fontSize": 45,
+            "fontWeight": 650
+          },
+          "color": "surface",
+          "parentId": "review"
+        },
+        {
+          "id": "gate",
+          "type": "group",
+          "x": 0.761,
+          "y": 0.52,
+          "animation": {
+            "scaleX": [
+              { "at": 0, "value": 1, "easing": "hold" },
+              { "at": 4.1, "value": 1, "easing": "ease-out" },
+              { "at": 4.24, "value": 1.045, "easing": "ease-out" },
+              { "at": 4.53, "value": 1 }
+            ],
+            "scaleY": [
+              { "at": 0, "value": 1, "easing": "hold" },
+              { "at": 4.1, "value": 1, "easing": "ease-out" },
+              { "at": 4.24, "value": 1.045, "easing": "ease-out" },
+              { "at": 4.53, "value": 1 }
+            ]
+          }
+        },
+        {
+          "id": "gate-body",
+          "type": "shape",
+          "x": 0.666,
+          "y": 0.411,
+          "width": 0.25,
+          "height": 0.181,
+          "color": "text",
+          "parentId": "gate"
+        },
+        {
+          "id": "gate-label",
+          "type": "text",
+          "content": "Release gate",
+          "x": 0.7,
+          "y": 0.517,
+          "data": {
+            "fontSize": 49,
+            "fontWeight": 650
+          },
+          "color": "surface",
+          "parentId": "gate"
+        },
+        {
+          "id": "gate-pending",
+          "type": "shape",
+          "x": 0.889,
+          "y": 0.437,
+          "width": 0.012,
+          "height": 0.021,
+          "color": "warning",
+          "parentId": "gate",
+          "animation": {
+            "opacity": [
+              { "at": 0, "value": 1, "easing": "hold" },
+              { "at": 4.1, "value": 0 }
+            ]
+          }
+        },
+        {
+          "id": "gate-verified",
+          "type": "shape",
+          "x": 0.889,
+          "y": 0.437,
+          "width": 0.012,
+          "height": 0.021,
+          "color": "success",
+          "parentId": "gate",
+          "animation": {
+            "opacity": [
+              { "at": 0, "value": 0, "easing": "hold" },
+              { "at": 4.1, "value": 1 }
+            ]
+          }
+        },
+        {
+          "id": "checks",
+          "type": "text",
+          "content": "Checks passed   ",
+          "x": 0.092,
+          "y": 0.705,
+          "data": {
+            "fontSize": 42,
+            "fontWeight": 500
+          },
+          "color": "muted",
+          "animation": {
+            "value": [
+              { "at": 0, "value": 0, "easing": "hold" },
+              { "at": 0.81, "value": 1, "easing": "hold" },
+              { "at": 1.45, "value": 2, "easing": "hold" },
+              { "at": 2.09, "value": 3 }
+            ]
+          }
+        },
+        {
+          "id": "ready",
+          "type": "text",
+          "content": "Ready for approval",
+          "x": 0.666,
+          "y": 0.705,
+          "data": {
+            "fontSize": 42,
+            "fontWeight": 650
+          },
+          "color": "success",
+          "animation": {
+            "opacity": [
+              { "at": 4.1, "value": 0, "easing": "ease-out" },
+              { "at": 4.52, "value": 1 }
+            ],
+            "y": [
+              { "at": 4.1, "value": 0.023, "easing": "ease-out" },
+              { "at": 4.52, "value": 0 }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "time": 2.81,
+      "label": "Build lands"
+    },
+    {
+      "time": 3.45,
+      "label": "Tests land"
+    },
+    {
+      "time": 4.09,
+      "label": "Review lands"
+    },
+    {
+      "time": 6.1,
+      "label": "Gate receives evidence"
+    }
+  ]
+}

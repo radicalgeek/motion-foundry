@@ -17,6 +17,7 @@ The API listens on port `4310` by default. All request and response bodies are J
 | POST | `/api/projects/:id/still` | Render one PNG |
 | POST | `/api/projects/:id/contact-sheet` | Render representative frames |
 | POST | `/api/projects/:id/render` | Queue an asynchronous video |
+| POST | `/api/projects/:id/render-scene` | Export a scene as a video and PNG poster |
 | GET | `/api/renders/:job` | Poll stage, progress and output |
 | POST | `/api/projects/:id/variants` | Create brand/preset variants |
 | POST | `/api/migrate/social-v1` | Import legacy renderer JSON |
@@ -36,3 +37,11 @@ Errors use codes such as `BRAND_TOKEN_UNKNOWN`, `PROJECT_DURATION_MISMATCH`, `CA
 7. `render.status` until complete.
 
 This same contract is exposed over stdio MCP and by the `motion` CLI.
+
+## Scene clips
+
+Send `{ "sceneId": "evidence-gate", "posterFrame": 210 }` to `render-scene`.
+`posterFrame` is an optional zero-based frame on the project timeline. It must
+fall inside the selected scene. Poll the returned job until complete and use
+its `output`, `poster` and `manifest` paths. Use a named `preset` to override the
+project preset. See [authored motion](authored-motion.md) for examples.

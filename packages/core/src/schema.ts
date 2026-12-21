@@ -2,7 +2,16 @@ import {z} from 'zod';
 
 const cue = z.object({type:z.string(),at:z.number().nonnegative(),duration:z.number().positive(),stagger:z.number().optional()});
 const provenance=z.object({source:z.enum(['comfyui','motion-foundry','camera','screen-recording','imported']),role:z.enum(['reference','generated-image','edited-image','upscaled-image','generated-video','interpolated-video','segmentation-matte','restored-audio']),profile:z.string().min(1).optional(),host:z.string().min(1).optional(),workflow:z.string().min(1).optional(),workflowHash:z.string().regex(/^[0-9a-f]{64}$/i).optional(),promptId:z.string().min(1).optional(),sourceAsset:z.string().min(1).optional(),modelHashes:z.record(z.string().regex(/^[0-9a-f]{64}$/i)).optional(),qaEvidence:z.array(z.string().min(1)).optional(),reviewState:z.enum(['candidate','approved','rejected']).optional()}).superRefine((p,ctx)=>{if(p.source==='comfyui'){for(const key of ['profile','host','workflowHash'] as const)if(!p[key])ctx.addIssue({code:z.ZodIssueCode.custom,path:[key],message:`ComfyUI provenance requires ${key}`})}});
-const layer = z.object({id:z.string().min(1),type:z.string(),content:z.string().optional(),asset:z.string().optional(),provenance:provenance.optional(),x:z.number().optional(),y:z.number().optional(),width:z.number().optional(),height:z.number().optional(),color:z.string().optional(),cue:cue.optional(),data:z.record(z.unknown()).optional()});
+const keyframes = z.array(z.object({
+  at: z.number().finite().nonnegative(),
+  value: z.number().finite(),
+  easing: z.enum(['linear', 'ease-in', 'ease-out', 'ease-in-out', 'hold']).optional()
+}).strict()).min(1);
+const layerAnimation = z.object({
+  x: keyframes.optional(), y: keyframes.optional(), rotation: keyframes.optional(),
+  scaleX: keyframes.optional(), scaleY: keyframes.optional(), opacity: keyframes.optional(), value: keyframes.optional()
+}).strict();
+const layer = z.object({id:z.string().min(1),type:z.string(),content:z.string().optional(),asset:z.string().optional(),provenance:provenance.optional(),x:z.number().optional(),y:z.number().optional(),width:z.number().optional(),height:z.number().optional(),color:z.string().optional(),cue:cue.optional(),animation:layerAnimation.optional(),parentId:z.string().min(1).optional(),data:z.record(z.unknown()).optional()});
 const caption = z.object({start:z.number().nonnegative(),end:z.number().positive(),text:z.string().min(1)}).refine(c=>c.end>c.start,'Caption end must be after start');
 const content = z.object({eyebrow:z.string().optional(),title:z.string(),body:z.string().optional(),items:z.array(z.string()).optional(),metric:z.string().optional(),metricLabel:z.string().optional(),cta:z.string().optional(),code:z.string().optional(),quote:z.string().optional(),image:z.string().optional(),nodes:z.array(z.object({id:z.string(),label:z.string(),detail:z.string().optional()})).optional()});
 const scene = z.object({id:z.string().min(1),type:z.string(),template:z.string(),duration:z.number().positive(),transition:z.enum(['cut','dissolve','push','masked-reveal']).optional(),brandOverride:z.string().optional(),templateGraphics:z.boolean().optional(),content,layers:z.array(layer).optional(),captions:z.array(caption).optional(),narration:z.object({asset:z.string().optional(),text:z.string().optional()}).optional(),notes:z.string().optional()});

@@ -11,6 +11,7 @@ The renderer runs locally using **SVG, Sharp and FFmpeg**. It can combine its gr
 | Use | Examples |
 |---|---|
 | Animated explanations | Process diagrams, timelines, comparisons and system diagrams |
+| Slide deck inserts | Export a scene as a video and PNG poster for an editable deck |
 | Video graphics | Opening titles, chapter cards, captions and closing scenes |
 | Social videos | Landscape, portrait, vertical and square versions of a sequence |
 | Video composition | Combine footage, a presenter, narration, music and graphics on a timed sequence |
@@ -60,7 +61,7 @@ Leave that terminal running and open **[http://localhost:4310](http://localhost:
 2. Select a scene and change its title, body text, items or duration in **Properties**. Use **Add** to insert another scene template.
 3. Click **Save** to update the stored project and its preview.
 4. Open **QA** and resolve any errors before rendering.
-5. Click **Render**, then open the **Renders** tab. When the job is complete, use **Open MP4** to view the result.
+5. Click **Render**, then open the **Renders** tab. When the job is complete, use **Open video** to view the result.
 
 To start from scratch, click **+** beside **Projects**, enter a title and choose **Neutral** and an output preset. The **Source** tab lets you edit the complete JSON project; click **Apply source**, then **Save**.
 
@@ -105,7 +106,8 @@ For a complete JSON example, see [`examples/getting-started/project.motion.json`
 - **getting-started** — titles, an animated process, captions and demo audio, plus four output-format variants;
 - **process-flow** — a portrait workflow diagram;
 - **system-overview** — a square input/process/output diagram;
-- **terminal-demo** — an animated sample command-line session.
+- **terminal-demo** — an animated sample command-line session;
+- **evidence-gate-motion** — [authored keyframes and a clip for a deck](docs/authored-motion.md).
 
 Still and contact-sheet previews show the graphics renderer. Inspect the finished video when checking footage, audio or video compositing.
 

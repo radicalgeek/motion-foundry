@@ -27,6 +27,8 @@ flowchart LR
 - scene selection uses cumulative duration and stable IDs;
 - the same `renderFrameSvg()` path drives preview, stills, contact sheets and MP4 frames;
 - manifests hash the complete canonical spec.
+- authored layers can sample independent [keyframe channels](authored-motion.md) and inherit transforms from groups;
+- scene clips use the project timeline and record the original frame range in their manifests.
 
 ## Brand boundary
 

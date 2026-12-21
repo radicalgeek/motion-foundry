@@ -1,6 +1,6 @@
 import {projectSchema} from './schema.js';
 import {getBrand,getPreset,getTemplate} from './catalogue.js';
-import type {Diagnostic, MotionProject} from './types.js';
+import type {Diagnostic, LayerAnimation, MotionProject} from './types.js';
 
 export function validateProject(input:unknown): Diagnostic[] {
   const diagnostics: Diagnostic[]=[];
@@ -31,7 +31,43 @@ export function validateProject(input:unknown): Diagnostic[] {
       if(scene.content.body && scene.content.body.length>template.textLimits.body) diagnostics.push({code:'TEXT_LIMIT_EXCEEDED',severity:'warning',path:path+'/content/body',message:`Body copy exceeds the ${template.textLimits.body}-character reading limit.`});
     }
     if(scene.brandOverride && !getBrand(scene.brandOverride)) diagnostics.push({code:'SCENE_BRAND_UNKNOWN',severity:'error',path:path+'/brandOverride',message:`Unknown scene brand “${scene.brandOverride}”.`});
+    const layersById = new Map(scene.layers?.map(layer => [layer.id, layer]));
+    const layerIds = new Set<string>();
     scene.layers?.forEach((layer,j)=>{
+      const layerPath = `${path}/layers/${j}`;
+      const error = (code: string, field: string, message: string) => diagnostics.push({code, severity: 'error', path: `${layerPath}/${field}`, message});
+      if (layerIds.has(layer.id) && (layer.parentId || layer.type === 'group' || layersById.get(layer.id)?.parentId || layersById.get(layer.id)?.type === 'group')) {
+        error('LAYER_ID_DUPLICATE', 'id', 'Grouped layers need unique IDs within their scene.');
+      }
+      layerIds.add(layer.id);
+      const ancestors = new Set([layer.id]);
+      for (let parentId = layer.parentId; parentId;) {
+        const parent = layersById.get(parentId);
+        if (parent?.type !== 'group') {
+          error('LAYER_PARENT_INVALID', 'parentId', `Parent “${parentId}” must be a group in the same scene.`);
+          break;
+        }
+        if (ancestors.has(parentId)) {
+          error('LAYER_PARENT_CYCLE', 'parentId', 'Groups cannot contain themselves, directly or indirectly.');
+          break;
+        }
+        ancestors.add(parentId);
+        parentId = parent.parentId;
+      }
+      for (const channel of Object.keys(layer.animation || {}) as (keyof LayerAnimation)[]) {
+        const frames = layer.animation?.[channel];
+        frames?.forEach((frame, k) => {
+          const field = `animation/${channel}/${k}`;
+          if (frame.at > scene.duration || (k > 0 && frame.at <= frames[k - 1].at)) {
+            error('KEYFRAME_TIME_INVALID', `${field}/at`, 'Keyframe times must increase strictly and remain within the scene.');
+          }
+          if ((channel === 'opacity' && (frame.value < 0 || frame.value > 1)) ||
+            ((channel === 'scaleX' || channel === 'scaleY') && frame.value <= 0)) {
+            error('KEYFRAME_VALUE_INVALID', `${field}/value`, 'Opacity must be between 0 and 1, and scale must be positive.');
+          }
+        });
+      }
+      if (layer.animation?.value && layer.type !== 'text') error('KEYFRAME_VALUE_LAYER_INVALID', 'animation/value', 'Numeric animation applies to text layers.');
       if(layer.color && brand && !(layer.color in brand.colours)) diagnostics.push({code:'BRAND_TOKEN_UNKNOWN',severity:'error',path:`${path}/layers/${j}/color`,message:`Unknown semantic colour token “${layer.color}”.`,suggestion:`Use one of: ${Object.keys(brand.colours).join(', ')}.`});
       if(p.qa?.generatedMediaProvenanceRequired&&layer.asset&&!layer.provenance) diagnostics.push({code:'GENERATED_MEDIA_PROVENANCE_MISSING',severity:'error',path:`${path}/layers/${j}/provenance`,message:'Asset provenance is required for generated-media projects.',suggestion:'Record source, role, workflow profile, host, workflow hash and review state.'});
     });
