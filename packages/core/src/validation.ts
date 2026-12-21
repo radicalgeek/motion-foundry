@@ -67,7 +67,8 @@ export function validateProject(input:unknown): Diagnostic[] {
           }
         });
       }
-      if (layer.animation?.value && layer.type !== 'text') error('KEYFRAME_VALUE_LAYER_INVALID', 'animation/value', 'Numeric animation applies to text layers.');
+      if (layer.animation?.value && layer.type !== 'text' && !(layer.type === 'shape' && layer.data?.geometry === 'polyline')) error('KEYFRAME_VALUE_LAYER_INVALID', 'animation/value', 'Numeric animation applies to text or polyline shape layers.');
+      if (layer.type === 'shape' && layer.data?.geometry === 'polyline' && layer.animation?.value?.some(frame => frame.value < 0 || frame.value > 1)) error('KEYFRAME_VALUE_INVALID', 'animation/value', 'Polyline draw progress must be between 0 and 1.');
       if(layer.color && brand && !(layer.color in brand.colours)) diagnostics.push({code:'BRAND_TOKEN_UNKNOWN',severity:'error',path:`${path}/layers/${j}/color`,message:`Unknown semantic colour token “${layer.color}”.`,suggestion:`Use one of: ${Object.keys(brand.colours).join(', ')}.`});
       if(p.qa?.generatedMediaProvenanceRequired&&layer.asset&&!layer.provenance) diagnostics.push({code:'GENERATED_MEDIA_PROVENANCE_MISSING',severity:'error',path:`${path}/layers/${j}/provenance`,message:'Asset provenance is required for generated-media projects.',suggestion:'Record source, role, workflow profile, host, workflow hash and review state.'});
     });

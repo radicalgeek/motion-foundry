@@ -42,6 +42,17 @@ describe('authored layer animation', () => {
     expect(svg).toMatch(/<rect[^>]*rx="0"/);
   });
 
+  it('draws a brand-coloured editable path at the requested animation progress', () => {
+    const project = animationProject();
+    project.scenes[0].layers = [{id: 'path', type: 'shape', x: 0, y: 0, width: 1, height: 1,
+      color: 'accent', data: {geometry: 'polyline', points: [[0, 0], [0.5, 0.5], [1, 0]], strokeWidth: 6},
+      animation: {value: [{at: 0, value: 0}, {at: 2, value: 1}]}}];
+    const svg = renderFrameSvg(project, 30);
+    expect(svg).toContain('points="0,0 960,540 1920,0"');
+    expect(svg).toMatch(/stroke-dashoffset="[0-9.]+"/);
+    expect(validateProject(project).filter(d => d.severity === 'error')).toEqual([]);
+  });
+
   it('rejects cycles, unknown parents and malformed keyframe tracks', () => {
     const project = animationProject();
     const [group, child] = project.scenes[0].layers!;

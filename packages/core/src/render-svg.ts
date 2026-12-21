@@ -53,6 +53,18 @@ function layerContent(layer: Layer, brand: BrandPack, x: number, y: number, widt
     const stroke = data.outline === true ? color : 'none';
     const fill = data.outline === true ? 'none' : color;
     const strokeWidth = typeof data.strokeWidth === 'number' ? Math.max(1, Math.min(40, data.strokeWidth)) : 4;
+    // Points are local to the shape bounds, so the whole path remains editable
+    // and can share the usual parent, transform and keyframe controls.
+    if ((data.geometry === 'polyline' || data.geometry === 'polygon') && Array.isArray(data.points)) {
+      const coordinates = data.points.filter((point): point is [number, number] =>
+        Array.isArray(point) && point.length === 2 && point.every(value => typeof value === 'number' && Number.isFinite(value)))
+        .map(point => [x + point[0] * width, y + point[1] * height] as [number, number]);
+      const points = coordinates.map(point => point.join(',')).join(' ');
+      const length = coordinates.slice(1).reduce((sum, point, i) => sum + Math.hypot(point[0] - coordinates[i][0], point[1] - coordinates[i][1]), 0);
+      const draw = Math.max(0, Math.min(1, sampleKeyframes(layer.animation?.value, time, 1)));
+      if (data.geometry === 'polygon') return `<polygon points="${points}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" opacity="${opacity}"/>`;
+      return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${length}" stroke-dashoffset="${length * (1-draw)}" opacity="${opacity}"/>`;
+    }
     if (data.geometry === 'ellipse') return `<ellipse cx="${x + width / 2}" cy="${y + height / 2}" rx="${width / 2}" ry="${height / 2}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" opacity="${opacity}"/>`;
     const radius = typeof data.radius === 'number' ? Math.max(0, data.radius) : brand.motion.radius;
     return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" opacity="${opacity}"/>`;

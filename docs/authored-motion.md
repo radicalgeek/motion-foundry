@@ -83,3 +83,9 @@ Shape layers draw filled rounded rectangles by default. Set `data.geometry` to
 `data.strokeWidth` for an outline. Set `data.radius` on rectangles to control
 corner rounding, including zero for a square corner. Colours use brand tokens.
 These shapes support the same parenting and animation channels as other layers.
+
+Polyline shape layers accept `data.geometry: "polyline"`, a `data.points`
+array of `[x, y]` pairs relative to the shape bounds, and `data.strokeWidth`.
+A `value` keyframe track from 0 to 1 draws the line. Polygon shape layers use
+`data.geometry: "polygon"` with the same point format and support filled or
+outlined geometry. All shapes use semantic brand colours and support groups.
